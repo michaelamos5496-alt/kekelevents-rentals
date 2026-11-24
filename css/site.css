@@ -737,3 +737,18 @@ main .about-wide { height: calc(100dvh - var(--header-h)); min-height: 18rem; }
 @media print { .site-header, .drawer, .menu { display: none !important; } }
 
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+
+/* ---- 12. Error pages (403) ---- */
+.error-page { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-top: calc(var(--header-h) + 3rem); padding-bottom: var(--section); }
+.error-page h1 { max-width: 16ch; margin-top: 1.25rem; }
+.error-page .lede { max-width: 34ch; margin: 1.5rem auto 0; color: var(--stone); }
+.error-page__rope { width: min(20rem, 80%); height: auto; margin-bottom: 2.5rem; overflow: visible; }
+.error-page__posts { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; }
+.error-page__posts circle { fill: var(--ivory); }
+.error-page__cord { fill: none; stroke: var(--gold); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: rope-draw 1.6s 0.3s var(--ease) forwards, rope-sway 5s 1.9s ease-in-out infinite alternate; transform-origin: 50% 27%; }
+@keyframes rope-draw { to { stroke-dashoffset: 0; } }
+@keyframes rope-sway { from { transform: rotateX(0deg); } to { transform: rotateX(14deg); } }
+.error-page__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2.5rem; }
+.error-page__help { margin-top: 2rem; font-size: var(--fs-small); }
+.error-page__help .link { margin-left: 0.4rem; }
+@media (prefers-reduced-motion: reduce) { .error-page__cord { animation: none; stroke-dashoffset: 0; } }
